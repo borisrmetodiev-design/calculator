@@ -1,0 +1,24 @@
+{
+  "shiftMappings": {
+    "sin": "sin⁻¹",
+    "cos": "cos⁻¹",
+    "tan": "tan⁻¹",
+    "log": "log₁₀",
+    "ln": "logₑ",
+    "𝑥ʸ": "𝑥^1/y",
+    "𝑥/𝑦": "mixed",
+    "e": "e^x",
+    "π": "τ"
+  },
+  "shiftOnlyButtons": [
+    "sin⁻¹",
+    "cos⁻¹",
+    "tan⁻¹",
+    "log₁₀",
+    "logₑ",
+    "𝑥^1/y",
+    "mixed",
+    "e^x",
+    "τ"
+  ]
+}

@@ -1,0 +1,103 @@
+{
+  "standard": {
+    "rows": [
+      {
+        "row": 1,
+        "buttons": [
+          { "key": "7", "label": "7", "type": "number", "span": 1 },
+          { "key": "8", "label": "8", "type": "number", "span": 1 },
+          { "key": "9", "label": "9", "type": "number", "span": 1 },
+          { "key": "(", "label": "(", "type": "operator", "span": 1 },
+          { "key": ")", "label": ")", "type": "operator", "span": 1 }
+        ]
+      },
+      {
+        "row": 2,
+        "buttons": [
+          { "key": "4", "label": "4", "type": "number", "span": 1 },
+          { "key": "5", "label": "5", "type": "number", "span": 1 },
+          { "key": "6", "label": "6", "type": "number", "span": 1 },
+          { "key": "multiply", "label": "×", "type": "operator", "span": 1 },
+          { "key": "divide", "label": "÷", "type": "operator", "span": 1 }
+        ]
+      },
+      {
+        "row": 3,
+        "buttons": [
+          { "key": "1", "label": "1", "type": "number", "span": 1 },
+          { "key": "2", "label": "2", "type": "number", "span": 1 },
+          { "key": "3", "label": "3", "type": "number", "span": 1 },
+          { "key": "add", "label": "+", "type": "operator", "span": 1 },
+          { "key": "subtract", "label": "−", "type": "operator", "span": 1 }
+        ]
+      },
+      {
+        "row": 4,
+        "buttons": [
+          { "key": "0", "label": "0", "type": "number", "span": 1 },
+          { "key": "decimal", "label": ".", "type": "number", "span": 1 },
+          { "key": "s-d", "label": "S⇄D", "type": "special", "span": 1 },
+          { "key": "equals", "label": "=", "type": "equals", "span": 2 }
+        ]
+      }
+    ]
+  },
+
+  "scientific": {
+    "rows": [
+      {
+        "row": 1,
+        "buttons": [
+          { "key": "shift", "label": "SHIFT", "type": "special", "span": 1 },
+          { "key": "log", "label": "log", "type": "special", "normal": "log", "span": 1 },
+          { "key": "ln", "label": "ln", "type": "special", "normal": "ln", "span": 1 },
+          { "key": "(", "label": "(", "type": "special", "span": 1 },
+          { "key": ")", "label": ")", "type": "special", "span": 1 },
+          { "key": "ans", "label": "ANS", "type": "special", "span": 1 }
+        ]
+      },
+      {
+        "row": 2,
+        "buttons": [
+          { "key": "sin", "label": "sin", "type": "special", "normal": "sin", "span": 1 },
+          { "key": "cos", "label": "cos", "type": "special", "normal": "cos", "span": 1 },
+          { "key": "tan", "label": "tan", "type": "special", "normal": "tan", "span": 1 },
+          { "key": "f(x)", "label": "f(x)", "type": "special", "span": 1 },
+          { "key": "power-of", "label": "𝑥ʸ", "type": "special", "normal": "𝑥ʸ", "span": 1 },
+          { "key": "fraction", "label": "𝑥/𝑦", "type": "special", "normal": "𝑥/𝑦", "span": 1 }
+        ]
+      },
+      {
+        "row": 3,
+        "buttons": [
+          { "key": "7", "label": "7", "type": "number", "span": 1 },
+          { "key": "8", "label": "8", "type": "number", "span": 1 },
+          { "key": "9", "label": "9", "type": "number", "span": 1 },
+          { "key": "divide", "label": "÷", "type": "operator", "span": 1 },
+          { "key": "multiply", "label": "×", "type": "operator", "span": 1 },
+          { "key": "subtract", "label": "−", "type": "operator", "span": 1 }
+        ]
+      },
+      {
+        "row": 4,
+        "buttons": [
+          { "key": "4", "label": "4", "type": "number", "span": 1 },
+          { "key": "5", "label": "5", "type": "number", "span": 1 },
+          { "key": "6", "label": "6", "type": "number", "span": 1 },
+          { "key": "add", "label": "+", "type": "operator", "span": 1 },
+          { "key": "0", "label": "0", "type": "number", "span": 1 },
+          { "key": "decimal", "label": ".", "type": "number", "span": 1 }
+        ]
+      },
+      {
+        "row": 5,
+        "buttons": [
+          { "key": "s-d", "label": "S⇄D", "type": "special", "span": 1 },
+          { "key": "equals", "label": "=", "type": "equals", "span": 2 },
+          { "key": "(", "label": "(", "type": "operator", "span": 1 },
+          { "key": ")", "label": ")", "type": "operator", "span": 1 }
+        ]
+      }
+    ]
+  }
+}
