@@ -16,7 +16,7 @@ body {
 
 .calculator {
     width: 412px;
-    min-height: 600px;
+    min-height: 590px;
     background-color: #1F1F1F;
     border-radius: 8px;
     display: flex;

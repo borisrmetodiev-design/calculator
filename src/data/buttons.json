@@ -2,100 +2,109 @@
   "standard": {
     "rows": [
       {
+        "row": 0,
+        "buttons": [
+          { "key": "percent", "label": "%", "value": "%", "type": "operator", "span": 1 },
+          { "key": "square", "label": "x²", "value": "**2", "type": "operator", "span": 1 },
+          { "key": "sqrt", "label": "√x", "value": "Math.sqrt(", "type": "operator", "span": 1 },
+          { "key": "DEL", "label": "⌫", "value": "DEL", "type": "special", "span": 1 },
+          { "key": "AC", "label": "AC", "value": "AC", "type": "special", "span": 1 }
+        ]
+      },
+      {
         "row": 1,
         "buttons": [
-          { "key": "7", "label": "7", "type": "number", "span": 1 },
-          { "key": "8", "label": "8", "type": "number", "span": 1 },
-          { "key": "9", "label": "9", "type": "number", "span": 1 },
-          { "key": "(", "label": "(", "type": "operator", "span": 1 },
-          { "key": ")", "label": ")", "type": "operator", "span": 1 }
+          { "key": "7", "label": "7", "value": "7", "type": "number", "span": 1 },
+          { "key": "8", "label": "8", "value": "8", "type": "number", "span": 1 },
+          { "key": "9", "label": "9", "value": "9", "type": "number", "span": 1 },
+          { "key": "(", "label": "(", "value": "(", "type": "operator", "span": 1 },
+          { "key": ")", "label": ")", "value": ")", "type": "operator", "span": 1 }
         ]
       },
       {
         "row": 2,
         "buttons": [
-          { "key": "4", "label": "4", "type": "number", "span": 1 },
-          { "key": "5", "label": "5", "type": "number", "span": 1 },
-          { "key": "6", "label": "6", "type": "number", "span": 1 },
-          { "key": "multiply", "label": "×", "type": "operator", "span": 1 },
-          { "key": "divide", "label": "÷", "type": "operator", "span": 1 }
+          { "key": "4", "label": "4", "value": "4", "type": "number", "span": 1 },
+          { "key": "5", "label": "5", "value": "5", "type": "number", "span": 1 },
+          { "key": "6", "label": "6", "value": "6", "type": "number", "span": 1 },
+          { "key": "multiply", "label": "×", "value": "*", "type": "operator", "span": 1 },
+          { "key": "divide", "label": "÷", "value": "/", "type": "operator", "span": 1 }
         ]
       },
       {
         "row": 3,
         "buttons": [
-          { "key": "1", "label": "1", "type": "number", "span": 1 },
-          { "key": "2", "label": "2", "type": "number", "span": 1 },
-          { "key": "3", "label": "3", "type": "number", "span": 1 },
-          { "key": "add", "label": "+", "type": "operator", "span": 1 },
-          { "key": "subtract", "label": "−", "type": "operator", "span": 1 }
+          { "key": "1", "label": "1", "value": "1", "type": "number", "span": 1 },
+          { "key": "2", "label": "2", "value": "2", "type": "number", "span": 1 },
+          { "key": "3", "label": "3", "value": "3", "type": "number", "span": 1 },
+          { "key": "add", "label": "+", "value": "+", "type": "operator", "span": 1 },
+          { "key": "subtract", "label": "−", "value": "-", "type": "operator", "span": 1 }
         ]
       },
       {
         "row": 4,
         "buttons": [
-          { "key": "0", "label": "0", "type": "number", "span": 1 },
-          { "key": "decimal", "label": ".", "type": "number", "span": 1 },
-          { "key": "s-d", "label": "S⇄D", "type": "special", "span": 1 },
-          { "key": "equals", "label": "=", "type": "equals", "span": 2 }
+          { "key": "0", "label": "0", "value": "0", "type": "number", "span": 1 },
+          { "key": "decimal", "label": ".", "value": ".", "type": "number", "span": 1 },
+          { "key": "s-d", "label": "S⇄D", "value": "s-d", "type": "special", "span": 1 },
+          { "key": "equals", "label": "=", "value": "equals", "type": "equals", "span": 2 }
         ]
       }
     ]
   },
-
   "scientific": {
     "rows": [
       {
         "row": 1,
         "buttons": [
-          { "key": "shift", "label": "SHIFT", "type": "special", "span": 1 },
-          { "key": "log", "label": "log", "type": "special", "normal": "log", "span": 1 },
-          { "key": "ln", "label": "ln", "type": "special", "normal": "ln", "span": 1 },
-          { "key": "(", "label": "(", "type": "special", "span": 1 },
-          { "key": ")", "label": ")", "type": "special", "span": 1 },
-          { "key": "ans", "label": "ANS", "type": "special", "span": 1 }
+          { "key": "shift", "label": "SHIFT", "value": "shift", "type": "special", "span": 1 },
+          { "key": "log", "label": "log", "value": "log", "type": "special", "span": 1 },
+          { "key": "ln", "label": "ln", "value": "ln", "type": "special", "span": 1 },
+          { "key": "(", "label": "(", "value": "(", "type": "operator", "span": 1 },
+          { "key": ")", "label": ")", "value": ")", "type": "operator", "span": 1 },
+          { "key": "ans", "label": "ANS", "value": "ans", "type": "special", "span": 1 }
         ]
       },
       {
         "row": 2,
         "buttons": [
-          { "key": "sin", "label": "sin", "type": "special", "normal": "sin", "span": 1 },
-          { "key": "cos", "label": "cos", "type": "special", "normal": "cos", "span": 1 },
-          { "key": "tan", "label": "tan", "type": "special", "normal": "tan", "span": 1 },
-          { "key": "f(x)", "label": "f(x)", "type": "special", "span": 1 },
-          { "key": "power-of", "label": "𝑥ʸ", "type": "special", "normal": "𝑥ʸ", "span": 1 },
-          { "key": "fraction", "label": "𝑥/𝑦", "type": "special", "normal": "𝑥/𝑦", "span": 1 }
+          { "key": "sin", "label": "sin", "value": "sin", "type": "special", "span": 1 },
+          { "key": "cos", "label": "cos", "value": "cos", "type": "special", "span": 1 },
+          { "key": "tan", "label": "tan", "value": "tan", "type": "special", "span": 1 },
+          { "key": "f(x)", "label": "f(x)", "value": "f(x)", "type": "special", "span": 1 },
+          { "key": "power-of", "label": "𝑥ʸ", "value": "power-of", "type": "special", "span": 1 },
+          { "key": "fraction", "label": "𝑥/𝑦", "value": "fraction", "type": "special", "span": 1 }
         ]
       },
       {
         "row": 3,
         "buttons": [
-          { "key": "7", "label": "7", "type": "number", "span": 1 },
-          { "key": "8", "label": "8", "type": "number", "span": 1 },
-          { "key": "9", "label": "9", "type": "number", "span": 1 },
-          { "key": "divide", "label": "÷", "type": "operator", "span": 1 },
-          { "key": "multiply", "label": "×", "type": "operator", "span": 1 },
-          { "key": "subtract", "label": "−", "type": "operator", "span": 1 }
+          { "key": "7", "label": "7", "value": "7", "type": "number", "span": 1 },
+          { "key": "8", "label": "8", "value": "8", "type": "number", "span": 1 },
+          { "key": "9", "label": "9", "value": "9", "type": "number", "span": 1 },
+          { "key": "divide", "label": "÷", "value": "/", "type": "operator", "span": 1 },
+          { "key": "multiply", "label": "×", "value": "*", "type": "operator", "span": 1 },
+          { "key": "subtract", "label": "−", "value": "-", "type": "operator", "span": 1 }
         ]
       },
       {
         "row": 4,
         "buttons": [
-          { "key": "4", "label": "4", "type": "number", "span": 1 },
-          { "key": "5", "label": "5", "type": "number", "span": 1 },
-          { "key": "6", "label": "6", "type": "number", "span": 1 },
-          { "key": "add", "label": "+", "type": "operator", "span": 1 },
-          { "key": "0", "label": "0", "type": "number", "span": 1 },
-          { "key": "decimal", "label": ".", "type": "number", "span": 1 }
+          { "key": "4", "label": "4", "value": "4", "type": "number", "span": 1 },
+          { "key": "5", "label": "5", "value": "5", "type": "number", "span": 1 },
+          { "key": "6", "label": "6", "value": "6", "type": "number", "span": 1 },
+          { "key": "add", "label": "+", "value": "+", "type": "operator", "span": 1 },
+          { "key": "0", "label": "0", "value": "0", "type": "number", "span": 1 },
+          { "key": "decimal", "label": ".", "value": ".", "type": "number", "span": 1 }
         ]
       },
       {
         "row": 5,
         "buttons": [
-          { "key": "s-d", "label": "S⇄D", "type": "special", "span": 1 },
-          { "key": "equals", "label": "=", "type": "equals", "span": 2 },
-          { "key": "(", "label": "(", "type": "operator", "span": 1 },
-          { "key": ")", "label": ")", "type": "operator", "span": 1 }
+          { "key": "s-d", "label": "S⇄D", "value": "s-d", "type": "special", "span": 1 },
+          { "key": "equals", "label": "=", "value": "equals", "type": "equals", "span": 2 },
+          { "key": "(", "label": "(", "value": "(", "type": "operator", "span": 1 },
+          { "key": ")", "label": ")", "value": ")", "type": "operator", "span": 1 }
         ]
       }
     ]
