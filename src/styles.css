@@ -53,8 +53,13 @@ body {
     user-select: none;
 }
 
-.mode-menu-button:hover { background-color: rgba(255, 255, 255, 0.1); }
-.mode-menu-button:active { background-color: rgba(255, 255, 255, 0.15); }
+.mode-menu-button:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+.mode-menu-button:active {
+    background-color: rgba(255, 255, 255, 0.15);
+}
 
 .mode-indicator {
     color: #ffffff;
@@ -96,10 +101,23 @@ body {
     transition: background-color 0.15s, transform 0.2s, opacity 0.2s;
 }
 
-.mode-menu.show .mode-option { opacity: 1; transform: translateX(0); }
-.mode-option.active { background-color: #0078D4; }
-.mode-option.active:hover { background-color: #005A9E; }
-.mode-option:hover { background-color: #3A3A3A; transform: translateX(2px); }
+.mode-menu.show .mode-option {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+.mode-option.active {
+    background-color: #0078D4;
+}
+
+.mode-option.active:hover {
+    background-color: #005A9E;
+}
+
+.mode-option:hover {
+    background-color: #3A3A3A;
+    transform: translateX(2px);
+}
 
 .display {
     color: #ffffff;
@@ -130,9 +148,18 @@ body {
 }
 
 /* Standard & scientific mode grids */
-.calculator.standard-mode .button-row { grid-template-columns: repeat(5, 1fr); }
-.calculator.scientific-mode .button-row { grid-template-columns: repeat(6, 1fr); }
-.calculator.scientific-mode { width: 500px; min-height: 650px; }
+.calculator.standard-mode .button-row {
+    grid-template-columns: repeat(5, 1fr);
+}
+
+.calculator.scientific-mode .button-row {
+    grid-template-columns: repeat(6, 1fr);
+}
+
+.calculator.scientific-mode {
+    width: 500px;
+    min-height: 650px;
+}
 
 /* Buttons */
 .button {
@@ -153,63 +180,24 @@ body {
     transition: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-.button span { display: block; width: 100%; text-align: center; }
-
-/* Types */
-.button.number { background-color: #2D2D2D; }
-.button.operator { background-color: #252525; }
-.button.special { background-color: #252525; }
-.button.equals { background-color: #0078D4; font-size: 32px; font-weight: 600; }
-.button.shift-button { background-color: #3A3A3A; }
-
-.button:hover { transform: scale(1.02); }
-.button:active { transform: scale(0.98); }
-
-.button.equals:hover {
-    background-color: #005A9E;
-    transform: scale(1.05);
-    box-shadow: 0 4px 12px rgba(0, 120, 212, 0.4);
+.button span {
+    display: block;
+    width: 100%;
+    text-align: center;
 }
-
-.button.equals:active {
-    background-color: #004578;
-    transform: scale(0.98);
-    box-shadow: 0 2px 6px rgba(0, 120, 212, 0.3);
-}
-
-.button.shift-button.active { background-color: #0078D4; }
-.button.shift-button:hover { background-color: #484848; }
-.button.shift-button.active:hover { background-color: #005A9E; }
-
-/* Shift-only */
-.button[data-shift-only="true"] { display: none !important; }
-.calculator.shift-active .button[data-shift-only="true"] { display: flex !important; }
-.calculator.shift-active .button[data-shift-only="false"] { display: none !important; }
-
-/* Scientific / standard visibility */
-.scientific-only { display: none !important; }
-.calculator.scientific-mode .scientific-only { display: grid !important; }
-.calculator.scientific-mode .standard-only { display: none !important; }
-
-.standard-only { display: none !important; }
-.calculator.standard-mode .standard-only { display: grid !important; }
-.calculator.standard-mode .scientific-only { display: none !important; }
-
-/* Last row: equals spans 2 */
-.calculator.standard-mode .button-row:last-child .button.equals { grid-column: span 2; }
-
-.button.filler { visibility: hidden; }
 
 /* Number buttons - lighter grey */
 .button.number {
     background-color: #2D2D2D;
 }
+
 .button.number:hover {
-    background-color: #333333; /* brighter */
+    background-color: #333333;
     transform: scale(1.02);
 }
+
 .button.number:active {
-    background-color: #252525; /* darker */
+    background-color: #252525;
     transform: scale(0.98);
 }
 
@@ -217,12 +205,14 @@ body {
 .button.operator {
     background-color: #252525;
 }
+
 .button.operator:hover {
-    background-color: #2D2D2D; /* brighter */
+    background-color: #2D2D2D;
     transform: scale(1.02);
 }
+
 .button.operator:active {
-    background-color: #1F1F1F; /* darker */
+    background-color: #1F1F1F;
     transform: scale(0.98);
 }
 
@@ -230,12 +220,14 @@ body {
 .button.special {
     background-color: #252525;
 }
+
 .button.special:hover {
-    background-color: #2D2D2D; /* brighter */
+    background-color: #2D2D2D;
     transform: scale(1.02);
 }
+
 .button.special:active {
-    background-color: #1F1F1F; /* darker */
+    background-color: #1F1F1F;
     transform: scale(0.98);
 }
 
@@ -245,13 +237,15 @@ body {
     font-weight: 600;
     font-size: 32px;
 }
+
 .button.equals:hover {
-    background-color: #1890FF; /* brighter */
+    background-color: #1890FF;
     transform: scale(1.05);
     box-shadow: 0 4px 12px rgba(0, 120, 212, 0.4);
 }
+
 .button.equals:active {
-    background-color: #005A9E; /* darker */
+    background-color: #005A9E;
     transform: scale(0.98);
     box-shadow: 0 2px 6px rgba(0, 120, 212, 0.3);
 }
@@ -260,12 +254,62 @@ body {
 .button.shift-button {
     background-color: #3A3A3A;
 }
+
 .button.shift-button.active {
     background-color: #0078D4;
 }
+
 .button.shift-button:hover {
-    background-color: #484848; /* brighter */
+    background-color: #484848;
 }
+
 .button.shift-button.active:hover {
     background-color: #005A9E;
+}
+
+/* Shift-only */
+.button[data-shift-only="true"] {
+    display: none !important;
+}
+
+.calculator.shift-active .button[data-shift-only="true"] {
+    display: flex !important;
+}
+
+.calculator.shift-active .button[data-shift-only="false"] {
+    display: none !important;
+}
+
+/* Scientific / standard visibility */
+.scientific-only {
+    display: none !important;
+}
+
+.calculator.scientific-mode .scientific-only {
+    display: grid !important;
+}
+
+.calculator.scientific-mode .standard-only {
+    display: none !important;
+}
+
+.standard-only {
+    display: none !important;
+}
+
+.calculator.standard-mode .standard-only {
+    display: grid !important;
+}
+
+.calculator.standard-mode .scientific-only {
+    display: none !important;
+}
+
+/* Last row: equals spans 2 */
+.calculator.standard-mode .button-row:last-child .button.equals {
+    grid-column: span 2;
+}
+
+.button.filler {
+    visibility: hidden;
 }

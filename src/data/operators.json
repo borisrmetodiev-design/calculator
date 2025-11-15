@@ -1,0 +1,6 @@
+{
+  "×": { "op": "multiply", "args": 2 },
+  "÷": { "op": "divide",   "args": 2 },
+  "+": { "op": "add",      "args": 2 },
+  "-": { "op": "subtract", "args": 2 }
+}

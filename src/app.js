@@ -1,4 +1,5 @@
 import { loadCalculatorData } from './libs/load.js';
+import { runMath } from './libs/mathBridge.js';
 
 // --- Globals ---
 let currentMode = 'standard';
@@ -69,22 +70,20 @@ function buildCalculator(buttonData) {
       button.classList.add('button', btn.type);
       button.dataset.key = btn.key;
       if (btn.normal) button.dataset.normal = btn.normal;
-    
+
       button.dataset.value = btn.value || btn.key;
       button.dataset.type = btn.type;
 
-    
       // Wrap label in span for scaling
       const span = document.createElement('span');
-      span.textContent = btn.label;``
+      span.textContent = btn.label;
       button.appendChild(span);
-    
+
       // Set span columns for CSS grid
       button.style.gridColumn = `span ${btn.span || 1}`;
-    
+
       rowDiv.appendChild(button);
     });
-    
 
     container.appendChild(rowDiv);
   };
@@ -138,7 +137,7 @@ function initModeSwitching() {
 
 // --- Shift functionality ---
 function initShift(shiftMappings, shiftOnlyButtons) {
-  const shiftButton = document.getElementById('shiftButton');
+  const shiftButton = document.querySelector('[data-key="shift"]');
   const calculator = document.querySelector('.calculator');
   if (!shiftButton || !calculator) return;
 
@@ -162,40 +161,141 @@ function updateShiftButtons(shiftMappings) {
 
 // --- Display logic ---
 function updateDisplay() {
-  display.textContent = currentInput || '0';
+  if (!display) return;
+  
+  const text = currentInput || '0';
+  const maxChars = 16;
+
+  // Shrink font size for long expressions
+  if (text.length > maxChars) {
+    display.style.fontSize = `${48 - (text.length - maxChars) * 1.5}px`;
+  } else {
+    display.style.fontSize = '48px';
+  }
+
+  display.textContent = text;
 }
 
-function handleButtonPress(button) {
+async function evaluateCurrentInput() {
+  if (!currentInput) return;
+  
+  // Find an operator (not at index 0 to allow negative left operand)
+  const symbols = ['+', '-', '×', '*', '÷', '/'];
+  let opIndex = -1;
+  let opSymbol = null;
+  
+  // Start from position 1 to allow negative numbers
+  for (let i = 1; i < currentInput.length; i++) {
+    const ch = currentInput[i];
+    if (symbols.includes(ch)) {
+      opIndex = i;
+      opSymbol = ch;
+      break;
+    }
+  }
+
+  if (opIndex === -1) return; // nothing to evaluate
+
+  const left = currentInput.slice(0, opIndex).trim();
+  const right = currentInput.slice(opIndex + 1).trim();
+  
+  if (right === '') return; // incomplete input
+
+  try {
+    const result = await runMath(opSymbol, left, right);
+    lastResult = result;
+    currentInput = String(result);
+    updateDisplay();
+    setTimeout(autoScaleButtonText, 10);
+  } catch (err) {
+    console.error('Evaluation error:', err);
+    display.textContent = 'Error';
+    currentInput = '';
+    setTimeout(() => {
+      updateDisplay();
+    }, 1500);
+  }
+}
+
+async function handleButtonPress(button) {
   const type = button.dataset.type;
   const key = button.dataset.key;
+  const value = button.dataset.value;
 
   switch (type) {
     case 'number':
+      // Prevent multiple decimal points
+      if (key === 'decimal') {
+        // Check if current number already has decimal
+        const parts = currentInput.split(/[+\-×÷*/]/);
+        const lastPart = parts[parts.length - 1];
+        if (lastPart.includes('.')) return;
+      }
+      currentInput += value;
+      break;
+
     case 'operator':
-      // Use dataset.value so symbols are displayed
-      currentInput += button.dataset.value;
+      // Don't allow operator at the start (except minus for negative numbers)
+      if (currentInput === '' && value !== '-') return;
+      
+      // Prevent consecutive operators
+      const lastChar = currentInput.slice(-1);
+      if (['+', '-', '×', '*', '÷', '/'].includes(lastChar)) {
+        // Replace last operator with new one
+        currentInput = currentInput.slice(0, -1) + value;
+      } else {
+        currentInput += value;
+      }
       break;
 
     case 'special':
-      if (key === 'AC') currentInput = '';
-      else if (key === 'DEL') currentInput = currentInput.slice(0, -1);
-      else if (key === 's-d') {
+      if (key === 'AC') {
+        currentInput = '';
+        lastResult = null;
+      } else if (key === 'DEL') {
+        currentInput = currentInput.slice(0, -1);
+      } else if (key === 's-d') {
+        // Sign toggle
         if (currentInput) {
           currentInput = currentInput.startsWith('-')
             ? currentInput.slice(1)
             : '-' + currentInput;
         }
+      } else if (key === 'percent') {
+        if (currentInput) {
+          const num = parseFloat(currentInput);
+          if (!isNaN(num)) {
+            currentInput = String(num / 100);
+          }
+        }
+      } else if (key === 'square') {
+        if (currentInput) {
+          const num = parseFloat(currentInput);
+          if (!isNaN(num)) {
+            currentInput = String(num * num);
+          }
+        }
+      } else if (key === 'sqrt') {
+        if (currentInput) {
+          const num = parseFloat(currentInput);
+          if (!isNaN(num) && num >= 0) {
+            currentInput = String(Math.sqrt(num));
+          }
+        }
+      } else if (key === 'ans') {
+        if (lastResult !== null) {
+          currentInput += String(lastResult);
+        }
       }
       break;
 
     case 'equals':
-      // Do nothing in JS — calculation will be handled in your C++ backend
+      await evaluateCurrentInput();
       break;
   }
 
   updateDisplay();
 }
-
 
 // --- Initialize button listeners ---
 function initButtonListeners() {
